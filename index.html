@@ -1,1 +1,114 @@
-meta
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afro Hits – 100 Videos @ GHC 1.1/Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+    .container{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:20px;padding:30px;text-align:center;max-width:500px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    h1{font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.3}
+    p{font-size:15px;opacity:.9;margin-bottom:20px;line-height:1.5}
+    .offer-img{width:100%;max-width:300px;margin:0 auto 20px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+    .cta-btn{display:block;width:100%;padding:16px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(135deg,#4CAF50,#2E7D32);border:0;border-radius:60px;cursor:pointer;transition:transform .2s,box-shadow .2s;text-transform:uppercase;letter-spacing:1px;box-shadow:0 6px 16px rgba(76,175,80,.4)}
+    .cta-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(76,175,80,.6)}
+    .footer{margin-top:20px;font-size:12px;opacity:.8}
+    .footer a{color:#ffcc00;text-decoration:underline}
+  </style>
+  <!-- TikTok Pixel (cleaned) -->
+  <script>
+  !function (w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+    ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+    ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat([].slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+    ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+    ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};
+      var s=d.createElement("script");s.type="text/javascript";s.async=!0;s.src=r+"?sdkid="+e+"&lib="+t;
+      var x=d.getElementsByTagName("script")[0];x.parentNode.insertBefore(s,x)};
+    ttq.load('D44GKKRC77U9LG1FV3V0'); // TODO: replace with your Pixel ID
+    ttq.page();
+  }(window,document,'ttq');
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 Afro Hits – 100 Videos @ GHC 1.1/Day</h1>
+    <p>Recommended by foreigners you chatted with. No hidden fees. Cancel anytime.</p>
+    <img src="https://via.placeholder.com/300x200/667eea/FFFFFF?text=AFRO+HITS+FULL+MUSIC+VIDEOS" alt="Afro Hits Offer" class="offer-img" />
+    <button class="cta-btn" id="subscribeBtn">👉 Accept & Subscribe Now</button>
+    <div class="footer">
+      <a href="https://malawiansadsversion3.blogspot.com/" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </div>
+
+  <script>
+    /* -----------------------------------------
+       CONFIG
+    ----------------------------------------- */
+    // Your offer URL with macros
+    const OFFER_URL = "https://www.wineisblue.support/click?offer_id=30748&pub_id=278557&pub_click_id=ADD_CLICK_ID_HERE&site=PASS_SITE_HERE";
+
+    // OPTIONAL: If you collect user email/phone/id on this page, set them here (plain text),
+    // they will be SHA-256 hashed before sending to TikTok.
+    const userEmail = "";         // e.g. from a form input
+    const userPhone = "";         // e.g. "233501234567"
+    const userExternalId = "";    // e.g. your internal user id
+
+    /* -----------------------------------------
+       Helpers: SHA-256 hash for PII
+    ----------------------------------------- */
+    async function sha256(str){
+      const enc = new TextEncoder().encode(str.trim().toLowerCase());
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    async function identifyIfPII(){
+      try{
+        const payload = {};
+        if (userEmail) payload.email = await sha256(userEmail);
+        if (userPhone) payload.phone_number = await sha256(userPhone);
+        if (userExternalId) payload.external_id = await sha256(userExternalId);
+        if (Object.keys(payload).length) ttq.identify(payload);
+      }catch(e){ /* silent */ }
+    }
+
+    /* -----------------------------------------
+       Page load: ViewContent
+    ----------------------------------------- */
+    (function fireViewContent(){
+      ttq.track('ViewContent', {
+        contents: [{
+          content_id: "afro_hits_100_daily",
+          content_type: "product",
+          content_name: "Afro Hits – 100 Videos / day"
+        }],
+        value: 1.1,              // daily price
+        currency: "GHS"          // Ghana Cedi
+      });
+      identifyIfPII();           // optional PII (hashed)
+    })();
+
+    /* -----------------------------------------
+       CTA click: ClickButton (then open offer)
+    ----------------------------------------- */
+    document.getElementById('subscribeBtn').addEventListener('click', function(){
+      // Track the click BEFORE redirect
+      ttq.track('ClickButton', {
+        contents: [{
+          content_id: "afro_hits_subscribe_btn",
+          content_type: "product",
+          content_name: "Subscribe Now Button"
+        }],
+        value: 0,
+        currency: "GHS"
+      });
+      // Open in a new tab (preserves session & pixel still fires)
+      window.open(OFFER_URL, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
